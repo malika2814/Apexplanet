@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 4: Full Project</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f7f7;
+    }
+
+    header, section {
+      padding: 2rem;
+      margin: 1rem auto;
+      max-width: 900px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    input, button, select {
+      padding: 0.6rem;
+      margin: 0.5rem 0;
+      width: 100%;
+      max-width: 400px;
+      font-size: 1rem;
+    }
+
+    ul {
+      padding-left: 1rem;
+    }
+
+    li {
+      margin: 0.3rem 0;
+    }
+
+    @media (max-width: 600px) {
+      header, section {
+        padding: 1rem;
+        margin: 1rem;
+      }
+
+      input, button, select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Personal Portfolio Section -->
+  <header>
+    <h1>My Portfolio</h1>
+    <p>Hello! I’m a passionate web developer. Explore my sections below:</p>
+    <ul>
+      <li><strong>About:</strong> I love HTML, CSS, and JavaScript!</li>
+      <li><strong>Projects:</strong> Portfolio, To-Do App, Product Filter</li>
+      <li><strong>Contact:</strong> email@example.com</li>
+    </ul>
+  </header>
+
+  <!-- 2. To-Do List Section -->
+  <section>
+    <h2>📝 To-Do List</h2>
+    <input type="text" id="todoInput" placeholder="Enter a new task" />
+    <button onclick="addTask()">Add Task</button>
+    <ul id="todoList"></ul>
+  </section>
+
+  <!-- 3. Product Filter Section -->
+  <section>
+    <h2>🛍️ Product List</h2>
+    <select id="categoryFilter" onchange="filterProducts()">
+      <option value="all">All Categories</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+    </select>
+    <ul id="productList"></ul>
+  </section>
+
+  <script>
+    // 📌 To-Do List with localStorage
+    let todos = JSON.parse(localStorage.getItem('todos')) || [];
+    const list = document.getElementById("todoList");
+
+    function renderTodos() {
+      list.innerHTML = "";
+      todos.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        li.onclick = () => deleteTask(index);
+        list.appendChild(li);
+      });
+      localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+    function addTask() {
+      const task = document.getElementById("todoInput").value.trim();
+      if (task) {
+        todos.push(task);
+        document.getElementById("todoInput").value = "";
+        renderTodos();
+      }
+    }
+
+    function deleteTask(index) {
+      todos.splice(index, 1);
+      renderTodos();
+    }
+
+    renderTodos();
+
+    // 📌 Product Filter Logic
+    const products = [
+      { name: "Smartphone", category: "electronics" },
+      { name: "Laptop", category: "electronics" },
+      { name: "T-Shirt", category: "clothing" },
+      { name: "Jeans", category: "clothing" }
+    ];
+
+    function filterProducts() {
+      const filter = document.getElementById("categoryFilter").value;
+      const list = document.getElementById("productList");
+      list.innerHTML = "";
+
+      const filtered = filter === "all" ? products : products.filter(p => p.category === filter);
+      filtered.forEach(p => {
+        const li = document.createElement("li");
+        li.textContent = `${p.name} (${p.category})`;
+        list.appendChild(li);
+      });
+    }
+
+    filterProducts(); // Initial load
+  </script>
+</body>
+</html>
