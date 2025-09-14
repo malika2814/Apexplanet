@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Quiz & API</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f4f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    .quiz, .api {
+      background: white;
+      padding: 2rem;
+      margin: 1rem;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .question {
+      margin-bottom: 1rem;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    .result {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    /* 📱 Responsive design */
+    @media screen and (max-width: 600px) {
+      .quiz, .api {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Responsive Quiz + Joke App</h1>
+
+  <!-- 🧠 Interactive Quiz -->
+  <div class="quiz">
+    <div class="question">
+      <p>Q: What does CSS stand for?</p>
+      <input type="radio" name="q1" value="a"> Creative Style Sheets<br>
+      <input type="radio" name="q1" value="b"> Cascading Style Sheets<br>
+      <input type="radio" name="q1" value="c"> Computer Style Syntax<br>
+    </div>
+    <button onclick="checkAnswer()">Submit Answer</button>
+    <div class="result" id="quizResult"></div>
+  </div>
+
+  <!-- 🌐 API Fetch Section -->
+  <div class="api">
+    <p>Click to get a random programming joke:</p>
+    <button onclick="getJoke()">Fetch Joke</button>
+    <div class="result" id="jokeResult"></div>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      const selected = document.querySelector('input[name="q1"]:checked');
+      const result = document.getElementById("quizResult");
+
+      if (!selected) {
+        result.innerText = "Please select an option!";
+        result.style.color = "red";
+        return;
+      }
+
+      if (selected.value === "b") {
+        result.innerText = "Correct! 🎉";
+        result.style.color = "green";
+      } else {
+        result.innerText = "Incorrect. Try again!";
+        result.style.color = "crimson";
+      }
+    }
+
+    async function getJoke() {
+      const jokeResult = document.getElementById("jokeResult");
+      jokeResult.innerText = "Loading joke...";
+
+      try {
+        const res = await fetch("https://official-joke-api.appspot.com/jokes/programming/random");
+        const data = await res.json();
+        const joke = `${data[0].setup} 🤔\n${data[0].punchline} 😂`;
+        jokeResult.innerText = joke;
+      } catch (error) {
+        jokeResult.innerText = "Failed to fetch a joke.";
+      }
+    }
+  </script>
+</body>
+</html>
